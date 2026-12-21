@@ -1,0 +1,6 @@
+{
+    "invalidPassword":"wrongpassword",
+    "errorMessage":"Your email or password is incorrect!",
+    "loggedInText":"Logged in as"
+
+}
