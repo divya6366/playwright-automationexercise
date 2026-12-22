@@ -1,6 +1,29 @@
 {
     "name":"Divya Gupta",
     "emailprefix":"divya.test",
-    "emailDomain":"@mailinator.com"
+    "emailDomain":"@mailinator.com",
+    "accountDetails":
+    {
+      "password":"Test@123",
+      "days":"2",
+      "months":"October",
+      "year":"2000",
+      "firstName":"Divya",
+      "lastName":"Gupta",
+      "address":"Gurgaon",
+      "state":"Haryana",
+      "city":"Gurgaon",
+      "zipcode":"344664",
+      "mobileNumber":"9000000000",
+      "country":"India"
+    },
+    "expectedTest":
+    {
+        "accountInfor":"Enter Account Information",
+        "accountCreated":"Account Created!"
+    }
+
+
+    
 
 }

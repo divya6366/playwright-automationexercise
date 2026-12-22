@@ -13,6 +13,12 @@ test.describe('Signup', () => {
 
     test('user signup page', async({page}) =>
     {
-         await signupPage.signup(signupData.name, `${signupData.emailprefix}${Date.now()}${signupData.emailDomain}`)
+        const email = `${signupData.emailprefix}${Date.now()}${signupData.emailDomain}`;
+         await signupPage.signup(signupData.name, email);
+         await expect(signupPage.accountInfoHeading).toBeVisible();
+         await expect(signupPage.name).toHaveValue(signupData.name);
+         await expect(signupPage.email).toHaveValue(email);
+         await signupPage.accountdetails(signupData.accountDetails);
+         await expect(signupPage.accountCreatedMessage).toBeVisible();
     });
     });
