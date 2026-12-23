@@ -4,7 +4,6 @@ export class CartPage
     {
         this.page = page;
         this.rows = page.locator('#cart_info_table tbody tr');
-
     }
 
     async goto()
