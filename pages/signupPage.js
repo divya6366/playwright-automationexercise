@@ -24,6 +24,9 @@ export class SignupPage
         this.country = page.getByTestId("country");
         this.accountInfoHeading = page.getByRole('heading', {name:'Enter Account Information'});
         this.accountCreatedMessage = page.getByRole('heading', {name:'Account Created!'});
+        this.continueBtn = page.getByTestId("continue-button");
+        this.deleteAccountLink = page.getByRole('link', {name:'Delete Account'});
+        this.accountDeletedMsg = page.getByRole('heading', {name:'Account Deleted!'});
     }
     async goto()
     {
@@ -54,14 +57,12 @@ export class SignupPage
      await this.mobileNumber.fill(accountDetails.mobileNumber);
      await this.createAccount.click();
      
+    }
 
-
-
-
-
-
-
-
+    async deleteAccount()
+    {
+        await this.continueBtn.click();
+        await this.deleteAccountLink.click();
     }
 }
 

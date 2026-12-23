@@ -11,7 +11,7 @@ test.describe('Signup', () => {
         await signupPage.goto();
     });
 
-    test('user signup page', async({page}) =>
+    test('user signup, account details, delete actions', async({page}) =>
     {
         const email = `${signupData.emailprefix}${Date.now()}${signupData.emailDomain}`;
          await signupPage.signup(signupData.name, email);
@@ -20,5 +20,8 @@ test.describe('Signup', () => {
          await expect(signupPage.email).toHaveValue(email);
          await signupPage.accountdetails(signupData.accountDetails);
          await expect(signupPage.accountCreatedMessage).toBeVisible();
+         await signupPage.deleteAccount();
+         await expect(signupPage.accountDeletedMsg).toBeVisible();
+
     });
     });

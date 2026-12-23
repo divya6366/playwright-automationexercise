@@ -16,12 +16,8 @@
       "zipcode":"344664",
       "mobileNumber":"9000000000",
       "country":"India"
-    },
-    "expectedTest":
-    {
-        "accountInfor":"Enter Account Information",
-        "accountCreated":"Account Created!"
     }
+    
 
 
     
