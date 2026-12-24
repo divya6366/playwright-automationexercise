@@ -4,8 +4,6 @@ export class ProductsPage
     {
         this.page = page;
         this.productCards = page.locator('.product-image-wrapper');
-        this.continueShopping = page.getByRole('button', {name:'Continue Shopping'});
-        
         
     }
     
@@ -19,7 +17,12 @@ export class ProductsPage
             const card = this.productCards.filter({hasText: productName});
             await card.hover();
             await card.locator('.product-overlay .add-to-cart').click();
-            await this.continueShopping.click();
+        }
+
+        async viewProduct(productName)
+        {
+            const card = this.productCards.filter({hasText: productName});
+            await card.getByRole('link', {name: 'View Product'}).click();
         }
     
 }

@@ -1,37 +1,64 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import productsData from '../data/productsData.json';
-import {ProductsPage} from '../pages/productsPage';
-import {CartPage} from '../pages/cartPage';
+import { ProductsPage } from '../pages/productsPage';
+import { CartPage } from '../pages/cartPage';
+import { ProductsDetailPage } from '../pages/productsDetailPage';
+import { CartModal } from '../pages/cartModal';
 
 let productsPage;
 let cartPage;
+let productsDetailPage;
+let cartModal;
 
-test.describe('Add to Cart',() => {
-    test.beforeEach(async ({page}) =>
-    {
+async function verifyCart(expectedQuantity) {
+    await cartPage.goto();
+    await expect(cartPage.rows).toHaveCount(productsData.products.length);
+
+    for (let i = 0; i < productsData.products.length; i++) {
+        const { price, quantity, total } = await cartPage.getRowDetails(i);
+        expect(quantity).toBe(expectedQuantity);
+        expect(price * quantity).toBe(total);
+    }
+}
+
+test.describe('Add to Cart', () => {
+    test.beforeEach(async ({ page }) => {
         productsPage = new ProductsPage(page);
         cartPage = new CartPage(page);
-        await productsPage.goto();
-     });
-
-     test('Add products to the cart', async() => {
-       await test.step('Add products to a cart', async() =>
-          {
-        for(const productName of productsData.products)
-        {
-           await productsPage.addProductToCart(productName);
-        }
+        productsDetailPage = new ProductsDetailPage(page);
+        cartModal = new CartModal(page);
+        
     });
-    await test.step('Verify cart', async() =>
-    {
-        await cartPage.goto();
-        await expect(cartPage.rows).toHaveCount(productsData.products.length);
-        for(let i=0; i<productsData.products.length; i++)
-        {
-            const {price, quantity, total} = await cartPage.getRowDetails(i);
-            expect(price * quantity).toBe(total);
-        }
-    });
-     });
 
-});
+    test('Add products to the cart', async () => {
+        await test.step('Add products to a cart', async () => {
+            await productsPage.goto();
+            for (const productName of productsData.products) {
+                await productsPage.addProductToCart(productName);
+                await cartModal.continueShopping();
+            }
+        });
+        await test.step('Verify cart', async () => {
+            await verifyCart(productsData.defaultQuantity);
+        });
+    });
+
+        test('Add products to the cart using products detail page', async () =>
+        {
+          await test.step('Add products from a detail page', async () => {
+            for (const productName of productsData.products) {
+                await productsPage.goto();
+                await productsPage.viewProduct(productName);
+                await expect(productsDetailPage.productName).toHaveText(productName);
+                await productsDetailPage.addToCart(productsData.quantity);
+                await cartModal.continueShopping();
+            }
+        });
+
+          await test.step('Verify cart', async () => {
+            await verifyCart(productsData.quantity);
+        });
+
+        });
+    });
+

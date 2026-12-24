@@ -1,3 +1,5 @@
 {
-    "products": ["Blue Top", "Men Tshirt"]
+    "products": ["Blue Top", "Men Tshirt"],
+    "defaultQuantity": 1,
+    "quantity": 4
 }
