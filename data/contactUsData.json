@@ -1,0 +1,7 @@
+{
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "subject": "Order query",
+    "message": "This is a test message.",
+    "filePath": "data/sample.txt"
+}
