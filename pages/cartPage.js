@@ -20,6 +20,7 @@ export class CartPage
     {
         const row = this.rows.nth(index);
         return{
+            productName: await row.locator('.cart_description h4').innerText(),
             price: this.toNumber(await row.locator('.cart_price').innerText()),
             quantity: this.toNumber(await row.locator('.cart_quantity').innerText()),
             total: this.toNumber(await row.locator('.cart_total_price').innerText()),

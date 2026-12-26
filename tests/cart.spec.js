@@ -10,12 +10,13 @@ let cartPage;
 let productsDetailPage;
 let cartModal;
 
-async function verifyCart(expectedQuantity) {
+async function verifyCart(expectedProductName, expectedQuantity) {
     await cartPage.goto();
     await expect(cartPage.rows).toHaveCount(productsData.products.length);
 
     for (let i = 0; i < productsData.products.length; i++) {
-        const { price, quantity, total } = await cartPage.getRowDetails(i);
+        const { productName, price, quantity, total } = await cartPage.getRowDetails(i);
+        expect(productName).toBe(expectedProductName[i]);
         expect(quantity).toBe(expectedQuantity);
         expect(price * quantity).toBe(total);
     }
@@ -39,7 +40,7 @@ test.describe('Add to Cart', () => {
             }
         });
         await test.step('Verify cart', async () => {
-            await verifyCart(productsData.defaultQuantity);
+            await verifyCart(productsData.products, productsData.defaultQuantity);
         });
     });
 
@@ -56,7 +57,7 @@ test.describe('Add to Cart', () => {
         });
 
           await test.step('Verify cart', async () => {
-            await verifyCart(productsData.quantity);
+          await verifyCart(productsData.products, productsData.quantity);
         });
 
         });

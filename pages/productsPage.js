@@ -9,7 +9,7 @@ export class ProductsPage
     
         async goto()
         {
-            await this.page.goto("/products");
+            await this.page.goto('/products', { waitUntil: 'domcontentloaded' });
         }
 
         async addProductToCart(productName)
