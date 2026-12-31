@@ -22,7 +22,7 @@ test('Search products', async ({request}) =>
 });
 
 test('Search without a search word', async ({ request }) => {
-    const response = await request.post('/api/searchProduct');   // no form
+    const response = await request.post('/api/searchProduct');   // no form (negative test)
     const body = await response.json();
     expect(body.responseCode).toBe(400);
     expect(body.message).toBe('Bad request, search_product parameter is missing in POST request.');

@@ -24,5 +24,17 @@ export class ProductsPage
             const card = this.productCards.filter({hasText: productName});
             await card.getByRole('link', {name: 'View Product'}).click();
         }
+
+        async getCardById(id)
+
+        {
+             const link = this.page.locator(`a[href="/product_details/${id}"]`);
+             const card = this.productCards.filter({has: link});
+             return{
+                name: card.locator('.productinfo p'),
+                price: card.locator('.productinfo h2')
+
+             }
+        }
     
 }
