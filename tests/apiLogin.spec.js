@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 import {LoginPage} from '../pages/loginPage';
 import loginData from '../data/loginData.json';
 
-test('User created by API can login', async ({page, request}) => 
+test('User created by API can login @smoke', async ({page, request}) => 
 {
     const user = {name: 'Test User', email: `testuser${Date.now()}@example.com`, password: 'test1234'};
 

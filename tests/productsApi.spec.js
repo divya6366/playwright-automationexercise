@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test('Fetch products list', async ({request}) => 
+test('Fetch products list @smoke', async ({request}) => 
 {
     const response = await request.get('/api/productsList');
     expect(response.status()).toBe(200);

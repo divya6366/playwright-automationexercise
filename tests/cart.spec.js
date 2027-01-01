@@ -31,7 +31,7 @@ test.describe('Add to Cart', () => {
         
     });
 
-    test('Add products to the cart', async () => {
+    test('Add products to the cart @smoke', async () => {
         await test.step('Add products to a cart', async () => {
             await productsPage.goto();
             for (const productName of productsData.products) {
