@@ -1,8 +1,6 @@
-import { expect, test } from '@playwright/test';
-import { ProductsPage } from '../pages/productsPage';
+import {test, expect} from '../fixtures/pageFixtures';
 
-test('test first product name and price is same for both API and UI tests', async ({ request, page }) => {
-    const productsPage = new ProductsPage(page);
+test('test first product name and price is same for both API and UI tests', async ({ request, productsPage}) => {
     const response = await request.get('/api/productsList');
     expect(response.status()).toBe(200);
     const body = await response.json();

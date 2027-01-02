@@ -1,8 +1,7 @@
-import {test, expect} from '@playwright/test';
-import {LoginPage} from '../pages/loginPage';
+import {test, expect} from '../fixtures/pageFixtures';
 import loginData from '../data/loginData.json';
 
-test('User created by API can login @smoke', async ({page, request}) => 
+test('User created by API can login @smoke', async ({loginPage, page, request}) => 
 {
     const user = {name: 'Test User', email: `testuser${Date.now()}@example.com`, password: 'test1234'};
 
@@ -17,7 +16,6 @@ test('User created by API can login @smoke', async ({page, request}) =>
             expect(createBody.responseCode).toBe(201);
 
          //   2. log in on the website
-        const loginPage = new LoginPage(page);
         await loginPage.goto();
         await loginPage.login(user.email, user.password);
         await expect(page.getByText(`${loginData.loggedInText} ${user.name}`)).toBeVisible();
